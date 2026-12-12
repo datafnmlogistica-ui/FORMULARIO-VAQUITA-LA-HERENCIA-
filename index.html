@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- =================================================================
+         CONFIGURACIÓN RÁPIDA DEL FORMULARIO (Edita el título aquí)
+         ================================================================= -->
+    <script>
+        const CONFIG_FORMULARIO = {
+            titulo: "FORMULARIO DE REGISTRO",
+            urlAppsScript: "https://script.google.com/macros/s/AKfycbx2EZdot6GHHfYNJCkZBbZajEm6HxA7tFwvJz2T0FCqlVQcj-cgFhDMoJEN2jNY7gvdEw/exec",
+            rutaLogo: "./logo.jpg?v=1",
+            textoAlternativoLogo: "Logo FNM"
+        };
+    </script>
+    <!-- ================================================================= -->
+
+    <title id="page-title">Cargando formulario...</title>
+    <link id="page-favicon" rel="icon" type="image/jpeg" href="./logo.jpg?v=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #121212;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra superior con logo */
+        .barra-superior {
+            height: 60px;
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #2d2d2d;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .logo-institucional {
+            height: 42px;
+            width: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d4af37;
+            display: block;
+        }
+
+        .titulo-plataforma {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Contenedor del formulario */
+        .contenedor-seguro {
+            flex: 1;
+            width: 100%;
+            position: relative;
+        }
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado con Logo y Título -->
+    <header class="barra-superior">
+        <img id="header-logo" src="" alt="" class="logo-institucional">
+        <span id="header-title" class="titulo-plataforma"></span>
+    </header>
+
+    <!-- Contenedor con la URL de Apps Script -->
+    <div class="contenedor-seguro">
+        <iframe 
+            id="apps-script-frame"
+            src=""
+            allow="camera; microphone; geolocation">
+        </iframe>
+    </div>
+
+    <!-- Script que inyecta la configuración en la página -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("page-title").textContent = CONFIG_FORMULARIO.titulo;
+            document.getElementById("header-title").textContent = CONFIG_FORMULARIO.titulo;
+            
+            const logoImg = document.getElementById("header-logo");
+            logoImg.src = CONFIG_FORMULARIO.rutaLogo;
+            logoImg.alt = CONFIG_FORMULARIO.textoAlternativoLogo;
+            
+            document.getElementById("page-favicon").href = CONFIG_FORMULARIO.rutaLogo;
+            document.getElementById("apps-script-frame").src = CONFIG_FORMULARIO.urlAppsScript;
+        });
+    </script>
+
+</body>
+</html>
